@@ -1,0 +1,17 @@
+{
+  "name": "unreal-lean-build",
+  "displayName": "Lean Build for Unreal Engine",
+  "version": "1.0.0",
+  "description": "Build Unreal Engine 5.9 games and features with Claude for far fewer tokens: working habits plus a small helper script for the editor, the log and the compiler.",
+  "author": {
+    "name": "Reps85"
+  },
+  "homepage": "https://github.com/Reps85/unreal-lean-build",
+  "repository": "https://github.com/Reps85/unreal-lean-build",
+  "license": "MIT",
+  "keywords": [
+    "unreal-engine",
+    "game-development",
+    "tokens"
+  ]
+}

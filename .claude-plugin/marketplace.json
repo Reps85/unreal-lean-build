@@ -1,0 +1,13 @@
+{
+  "name": "unreal-lean-build",
+  "owner": {
+    "name": "Reps85"
+  },
+  "description": "Lean Build for Unreal Engine",
+  "plugins": [
+    {
+      "name": "unreal-lean-build",
+      "source": "./"
+    }
+  ]
+}
