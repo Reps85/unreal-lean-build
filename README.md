@@ -6,15 +6,15 @@ A Claude Code skill that builds Unreal Engine games and features with far fewer 
 
 - **Working habits for Claude:** small steps in fresh sessions, many things per call, short outputs, few screenshots, every rule tested once with numbers.
 - **A helper script, `ue`:** makes a project, connects it to Claude, opens and closes the editor, compiles, reads the log and runs Python in the editor. It prints only what is worth reading.
-- **Works without a window:** Claude can build and test in a hidden editor while you use the computer for something else.
+- **Works without a window:** Claude can build and test in a hidden editor while you use the computer for something else. Want to watch? Ask Claude to open the editor with a window.
 
 ## You need
 
-- Windows, with Git Bash
-- Unreal Engine 5.9. Other versions are not tested.
-- Node.js 20 or newer
-- Visual Studio with the C++ tools for Unreal, if the project has C++
-- Claude Code
+- Windows and Unreal Engine 5.9. Other versions are not supported.
+- Claude Code with Git for Windows
+- Visual Studio with the C++ tools for Unreal. You can skip it only for an existing Blueprint project.
+
+Nothing else to install: the helper script runs on the Python that comes with Unreal.
 
 ## Install
 
@@ -68,7 +68,7 @@ How to read these numbers:
 - One open editor at a time, because all projects use the same port.
 - Folder paths over about 100 characters break Unreal builds on Windows. The script warns about them.
 
-To check the script without Unreal: `node skills/unreal-lean-build/scripts/test.js`
+To check the script without Unreal: `bash skills/unreal-lean-build/scripts/ue.sh selftest`
 
 ## Licence
 

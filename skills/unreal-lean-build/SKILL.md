@@ -66,12 +66,12 @@ Effort and model: set them for each subagent where possible.
 
 Names below are from UE 5.9. In another version, look the name up once and write it in `NOTES.md`.
 
-### Helper script (included, needs Node.js 20 or newer, Windows)
+### Helper script (included, Windows, runs on the Python that comes with Unreal)
 
 Run it in Git Bash from the project folder. It finds the project, engine and editor itself. Shell functions are lost between calls, so start each call with this line, with the real path of this skill's folder and forward slashes:
 
 ```bash
-ue() { node "<this skill's folder>/scripts/ue.js" "$@"; }
+ue() { bash "<this skill's folder>/scripts/ue.sh" "$@"; }
 ```
 
 | Need | Command |
@@ -106,7 +106,7 @@ EOF
 - A tool's parameters: `ue call PythonScriptingTools.get_symbol name=<full name, as ue tools prints it>`.
 - "offers no toolsets" or "no toolset": the editor is still starting, or the plugin is off. Wait a little, then try `ue setup`.
 - "does not answer": the editor is closed or its server is off. In the editor console: `ModelContextProtocol.StartServer`.
-- "engine not found": set `UE_ROOT` to the folder that contains `Engine/`.
+- "Unreal Engine 5.9 not found": set `UE_ROOT` to the folder that contains `Engine/`.
 - `Saved/unreal-lean/used.log` lists every `ue` command that was run and whether it worked. Read it when you report on the work.
 - To read C++, search with Grep and read only the lines you need.
 
@@ -134,7 +134,7 @@ EOF
 - The first start of a project can add an `AndroidFileServer` section with a random `SecurityToken` to `Config/DefaultEngine.ini`. In a shared project, tell the user or take it out before handing over.
 - After moving map collision, rebuild navigation and save the level. After resizing a nav volume from Python, call `unreal.NavigationSystemV1.get_navigation_system(world).on_navigation_bounds_updated(volume)` first, or the mesh stays empty.
 - Live Coding leaves a function-local `static FString` empty. Use `const TCHAR*`.
-- On Windows, `python` can hang in Git Bash. Use node, or Python inside the editor.
+- On Windows, plain `python` can hang in Git Bash. Use Python inside the editor (`ue py`).
 
 ## Reuse
 
